@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validador de Produccion Rural</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Actividad de aprendizaje 3</p>
+      <h1>Validador de Produccion Rural</h1>
+      <p class="lead">
+        Mini-solucion web para revisar datos basicos de produccion antes de registrarlos.
+        Aqui puedes validar campos vacios, cantidades no validas y fechas incorrectas.
+      </p>
+    </section>
+
+    <section class="panel">
+      <form id="registroForm" novalidate>
+        <div class="grid">
+          <label>
+            <span>Producto</span>
+            <input type="text" id="producto" name="producto" placeholder="Ej. leche, maiz, huevos">
+          </label>
+
+          <label>
+            <span>Cantidad</span>
+            <input type="number" id="cantidad" name="cantidad" placeholder="Ej. 120" min="0" step="any">
+          </label>
+
+          <label>
+            <span>Unidad de medida</span>
+            <select id="unidad" name="unidad">
+              <option value="">Selecciona una unidad</option>
+              <option value="litros">Litros</option>
+              <option value="kilos">Kilos</option>
+              <option value="unidades">Unidades</option>
+              <option value="arrobas">Arrobas</option>
+              <option value="bultos">Bultos</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Dia de registro</span>
+            <input type="date" id="fecha" name="fecha">
+          </label>
+
+          <label class="full">
+            <span>Responsable</span>
+            <input type="text" id="responsable" name="responsable" placeholder="Nombre de quien registra">
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Validar registro</button>
+          <button type="button" id="limpiarBtn" class="secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel result-panel">
+      <h2>Diagnostico</h2>
+      <div id="resultado" class="mensaje neutro" aria-live="polite">
+        Completa el formulario y presiona "Validar registro".
+      </div>
+      <div class="nota">
+        Abre la consola del navegador con <strong>F12</strong> o <strong>Ctrl + Shift + I</strong> para revisar mensajes de depuracion.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
